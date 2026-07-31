@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6470">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Prevent T2D">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJQcmVkaWFiZXRlcyBQcmV2ZW50aW9uIEd1aWRlIGljb24iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZmEzYTgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTczMjRkIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFJvdW5kZWQgYXBwIHRpbGUgKHVzZSByeD0iMCIgZm9yIHRoZSBBcHBsZSB0b3VjaCBQTkc7IGlPUyBhcHBsaWVzIGl0cyBvd24gbWFzaykgLS0+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0idXJsKCNiZykiLz4KICA8IS0tIEdsdWNvc2UgZHJvcGxldCAtLT4KICA8cGF0aCBkPSJNOTAgMzIgQzExMCA2MCAxMzAgODYgMTMwIDExMiBBNDAgNDAgMCAxIDEgNTAgMTEyIEM1MCA4NiA3MCA2MCA5MCAzMiBaIiBmaWxsPSIjZmZmZmZmIi8+CiAgPCEtLSBQcmV2ZW50aW9uIGNoZWNrbWFyayAtLT4KICA8cGF0aCBkPSJNNzAgMTEyIEw4NCAxMjYgTDExMiA5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmY4NTVhIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<title>Prediabetes Prevention Guide</title>
+<style>
+:root{
+  --ink:#17324d; --muted:#5d7083; --bg:#f4f8fb; --card:#ffffff;
+  --teal:#087f8c; --teal-deep:#0b6470; --green:#2f855a; --amber:#b7791f; --red:#b83232;
+  --line:#d9e4ec; --soft:#eaf5f4; --shadow:0 8px 28px rgba(23,50,77,.08);
+  --bar-h:56px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Segoe UI,Roboto,Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+
+/* ---------- App bar ---------- */
+.appbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#0b6470,#17324d);color:#fff;
+  padding:calc(8px + env(safe-area-inset-top)) 12px 8px;min-height:var(--bar-h)}
+.menu-btn{appearance:none;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:12px;
+  width:44px;height:44px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;flex:0 0 auto}
+.menu-btn:active{background:rgba(255,255,255,.25)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{width:30px;height:30px;flex:0 0 auto}
+.brand-txt{min-width:0}
+.brand-txt strong{display:block;font-size:1rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{display:block;font-size:.74rem;opacity:.85;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Left drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(23,50,77,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:45}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(304px,85vw);z-index:50;background:#fff;
+  transform:translateX(-106%);transition:transform .28s cubic-bezier(.2,.8,.25,1);
+  box-shadow:12px 0 34px rgba(23,50,77,.18);display:flex;flex-direction:column;
+  padding-left:env(safe-area-inset-left)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{background:linear-gradient(135deg,#0b6470,#17324d);color:#fff;
+  padding:calc(16px + env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;gap:12px}
+.drawer-head svg{width:40px;height:40px}
+.drawer-head strong{font-size:1.02rem;line-height:1.25;display:block}
+.drawer-head span{font-size:.76rem;opacity:.85}
+.drawer-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;
+  padding:8px 10px calc(20px + env(safe-area-inset-bottom))}
+.nav-group{margin:12px 6px 4px;font-size:.72rem;font-weight:800;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;appearance:none;
+  border:0;background:none;font:inherit;font-weight:650;color:var(--ink);
+  padding:11px 12px;border-radius:11px;cursor:pointer;touch-action:manipulation}
+.nav-item .ico{width:26px;text-align:center;flex:0 0 auto;font-size:1.05rem}
+.nav-item:active{background:var(--soft)}
+.nav-item.current{background:var(--soft);color:var(--teal-deep)}
+.nav-item.current .ico{filter:none}
+
+/* ---------- Pages ---------- */
+main{padding:20px 16px calc(56px + env(safe-area-inset-bottom));max-width:1080px;margin:auto}
+.page{display:none}
+.page.active{display:block;animation:fadeup .3s ease}
+@keyframes fadeup{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page-hero{margin:2px 0 18px}
+.eyebrow{display:inline-block;background:#dff8f4;color:#075c62;padding:5px 10px;border-radius:999px;
+  font-weight:750;font-size:.78rem;margin-bottom:10px}
+.page-hero h2{margin:0 0 8px;font-size:clamp(1.55rem,4.5vw,2.1rem);line-height:1.12}
+.page-hero p{margin:0;color:var(--muted);max-width:720px}
+
+section{margin:0 0 22px}
+h3{margin:18px 0 8px;font-size:1.13rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.callout{border-left:5px solid var(--teal);background:#eefafa;padding:14px 16px;border-radius:10px;margin:14px 0}
+.callout.warn{border-left-color:var(--red);background:#fdf1f1}
+.good{border-top:5px solid var(--green)}
+.limit{border-top:5px solid var(--amber)}
+.avoid{border-top:5px solid var(--red)}
+.tag{display:inline-block;border-radius:999px;padding:4px 9px;font-size:.78rem;font-weight:750}
+.tag.good{background:#e6f5ec;color:#236b45}
+.tag.limit{background:#fff4d9;color:#805c16}
+.tag.avoid{background:#fdeaea;color:#992b2b}
+ul{padding-left:21px;margin:8px 0}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.95rem}
+tr:last-child td{border-bottom:0}
+th{background:#edf5f8}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.plate{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px;margin:16px auto}
+.plate div{padding:22px;border-radius:14px;text-align:center;font-weight:700}
+.veg{grid-row:span 2;background:#dff3e5}
+.protein{background:#e4eff8}
+.carb{background:#fff0ce}
+.day{border-left:4px solid var(--teal)}
+.small{font-size:.88rem;color:var(--muted)}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--teal-deep);color:#fff;font:inherit;
+  font-weight:700;padding:12px 18px;cursor:pointer;touch-action:manipulation}
+.btn.ghost{background:var(--soft);color:var(--teal-deep)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* Checklist */
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px dashed var(--line);cursor:pointer}
+.checklist input{width:22px;height:22px;accent-color:var(--teal-deep);margin-top:2px;flex:0 0 auto}
+.checklist label.done{color:var(--muted);text-decoration:line-through}
+.progress-pill{display:inline-block;background:var(--soft);color:var(--teal-deep);font-weight:800;
+  border-radius:999px;padding:6px 14px;margin-bottom:8px}
+
+footer{padding:26px 18px calc(26px + env(safe-area-inset-bottom));background:#17324d;color:white;text-align:center}
+a{color:#087f8c}
+:focus-visible{outline:3px solid #0fa3a8;outline-offset:2px}
+
+@media(max-width:760px){.grid,.grid.two{grid-template-columns:1fr}.plate{grid-template-columns:1fr}.veg{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .appbar,.drawer,.scrim,.btn-row,.btn{display:none!important}
+  body{background:white}
+  .page{display:block!important;page-break-after:always}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="iconbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0fa3a8"/><stop offset="1" stop-color="#17324d"/>
+</linearGradient>
+<symbol id="appicon" viewBox="0 0 180 180">
+<rect width="180" height="180" rx="40" fill="url(#iconbg)"/>
+<path d="M90 32 C110 60 130 86 130 112 A40 40 0 1 1 50 112 C50 86 70 60 90 32 Z" fill="#ffffff"/>
+<path d="M70 112 L84 126 L112 94" fill="none" stroke="#2f855a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+</defs>
+</svg>
+
+<header class="appbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <div class="brand">
+    <svg aria-hidden="true"><use href="#appicon"/></svg>
+    <div class="brand-txt"><strong id="barTitle">Prediabetes Prevention Guide</strong><span id="barSub">Overview</span></div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+
+<nav class="drawer" id="drawer" aria-label="Guide sections">
+  <div class="drawer-head">
+    <svg aria-hidden="true"><use href="#appicon"/></svg>
+    <div><strong>Prediabetes Prevention</strong><span>Evidence-informed guide · July 2026</span></div>
+  </div>
+  <div class="drawer-scroll">
+    <div class="nav-group">Basics</div>
+    <button class="nav-item" data-page="home"><span class="ico">🏁</span>Overview</button>
+    <button class="nav-item" data-page="numbers"><span class="ico">🔢</span>Know Your Numbers</button>
+    <div class="nav-group">Eat</div>
+    <button class="nav-item" data-page="food"><span class="ico">🥗</span>Food Choices</button>
+    <button class="nav-item" data-page="plate"><span class="ico">🍽️</span>Plate &amp; Portions</button>
+    <button class="nav-item" data-page="meals"><span class="ico">🧾</span>Meal Ideas</button>
+    <button class="nav-item" data-page="grocery"><span class="ico">🛒</span>Grocery List</button>
+    <div class="nav-group">Move &amp; Live</div>
+    <button class="nav-item" data-page="move"><span class="ico">🚶</span>Get Moving</button>
+    <button class="nav-item" data-page="rhythm"><span class="ico">🌙</span>Daily Rhythm, Sleep &amp; Stress</button>
+    <div class="nav-group">Your Plan</div>
+    <button class="nav-item" data-page="week"><span class="ico">🗓️</span>7-Day Starter Plan</button>
+    <button class="nav-item" data-page="progress"><span class="ico">📈</span>Track Your Progress</button>
+    <button class="nav-item" data-page="checklist"><span class="ico">✅</span>Weekly Checklist</button>
+    <div class="nav-group">Care &amp; Support</div>
+    <button class="nav-item" data-page="medical"><span class="ico">🩺</span>Medical Care &amp; Medications</button>
+    <button class="nav-item" data-page="support"><span class="ico">💬</span>Mindset &amp; Support</button>
+    <button class="nav-item" data-page="sources"><span class="ico">📚</span>Sources &amp; Important Note</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="page" id="home" data-title="Overview">
+  <div class="page-hero">
+    <span class="eyebrow">Evidence-informed starter guide</span>
+    <h2>Prediabetes is a warning — not a verdict</h2>
+    <p>Blood sugar is higher than normal, but not yet in the diabetes range. That window is exactly when food, movement, weight, and sleep changes work best. This guide turns the proven playbook into small, repeatable steps.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">The three goals that matter most</h3>
+    <div class="grid">
+      <div><h3>Weight</h3><p>For people with overweight, a realistic first goal is losing about <strong>5%–7% of starting weight</strong>. Even modest loss meaningfully reduces risk.</p></div>
+      <div><h3>Activity</h3><p>Build toward at least <strong>150 minutes per week</strong> of moderate activity, such as brisk walking, spread across most days.</p></div>
+      <div><h3>Consistency</h3><p>Choose changes you can repeat. A sustainable eating pattern and regular movement beat a "perfect" short-term diet.</p></div>
+    </div>
+    <div class="callout"><strong>Why these numbers?</strong> In the landmark Diabetes Prevention Program trial, people who reached about 5%–7% weight loss and 150 minutes of weekly activity cut their risk of developing type 2 diabetes by <strong>58%</strong> — and by <strong>71%</strong> for adults over 60. A 10-year follow-up still showed about one-third lower risk.</div>
+    <div class="callout"><strong>Example:</strong> At 200 lb, a 5%–7% goal is about 10–14 lb. Your clinician can help decide whether weight loss is appropriate for you.</div>
+    <div class="btn-row">
+      <button class="btn" data-page="week">Start the 7-day plan</button>
+      <button class="btn ghost" data-page="numbers">Check my numbers</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">📲 Use this guide like an app</h3>
+    <p style="margin:0">On iPhone or iPad, open this file in <strong>Safari</strong>, tap the <strong>Share</strong> button, then <strong>Add to Home Screen</strong>. It opens full-screen with its own icon, and everything works offline — it's a single self-contained file.</p>
+  </div>
+</section>
+
+<!-- ============ KNOW YOUR NUMBERS ============ -->
+<section class="page" id="numbers" data-title="Know Your Numbers">
+  <div class="page-hero">
+    <span class="eyebrow">Basics</span>
+    <h2>Know your numbers</h2>
+    <p>Prediabetes is defined by test results — and progress is measured the same way. Ask for your actual values and write them down.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Where the lines are drawn</h3>
+    <div class="table-scroll"><table>
+      <tr><th>Test</th><th>Normal</th><th>Prediabetes</th><th>Diabetes</th></tr>
+      <tr><td><strong>A1C</strong> (3-month average)</td><td>Below 5.7%</td><td>5.7%–6.4%</td><td>6.5% or higher</td></tr>
+      <tr><td><strong>Fasting glucose</strong></td><td>Below 100 mg/dL</td><td>100–125 mg/dL</td><td>126 mg/dL or higher</td></tr>
+      <tr><td><strong>2-hour glucose</strong> (oral glucose tolerance test)</td><td>Below 140 mg/dL</td><td>140–199 mg/dL</td><td>200 mg/dL or higher</td></tr>
+    </table></div>
+    <p class="small">Diagnoses are usually confirmed with a repeat test. A random glucose of 200 mg/dL or higher with classic symptoms also indicates diabetes. The closer your values sit to the diabetes cutoffs, the more your risk rises — and the more the habits in this guide matter.</p>
+  </div>
+  <section>
+    <div class="grid two">
+      <div class="card"><h3 style="margin-top:0">Retest on a schedule</h3>
+        <ul>
+          <li>With prediabetes, get A1C or fasting glucose rechecked <strong>at least yearly</strong>; some clinicians test every 6 months.</li>
+          <li>Track the trend, not one reading. Moving from 6.2% to 5.9% is real progress.</li>
+          <li>Many people can return to the normal range — ask what targets make sense for you.</li>
+        </ul></div>
+      <div class="card"><h3 style="margin-top:0">Beyond glucose</h3>
+        <ul>
+          <li>Prediabetes raises cardiovascular risk, so blood pressure and cholesterol deserve equal attention.</li>
+          <li>Know your weight or waist trend, and your kidney and liver results if tested.</li>
+          <li>Loud snoring or daytime sleepiness? Ask about sleep apnea screening — it's linked to glucose problems.</li>
+        </ul></div>
+    </div>
+  </section>
+  <div class="card">
+    <h3 style="margin-top:0">Common risk factors</h3>
+    <ul>
+      <li>Family history of type 2 diabetes (parent or sibling)</li>
+      <li>Overweight or obesity, especially weight carried around the middle</li>
+      <li>Age 45 or older, or physical inactivity at any age</li>
+      <li>History of gestational diabetes, or having given birth to a baby over 9 lb</li>
+      <li>Polycystic ovary syndrome (PCOS)</li>
+      <li>High blood pressure, low HDL, or high triglycerides</li>
+      <li>Higher rates occur in some racial and ethnic groups</li>
+    </ul>
+    <p class="small">You can't change every risk factor — but weight, activity, food quality, and sleep are firmly in your hands.</p>
+  </div>
+</section>
+
+<!-- ============ FOOD CHOICES ============ -->
+<section class="page" id="food" data-title="Food Choices">
+  <div class="page-hero">
+    <span class="eyebrow">Eat</span>
+    <h2>What to eat more often — and what to limit</h2>
+    <p>No single food is forbidden. Frequency, portion size, and the overall pattern are what move your numbers.</p>
+  </div>
+  <div class="grid">
+    <div class="card good"><span class="tag good">Choose often</span>
+      <h3>High-fiber foods</h3>
+      <ul><li>Non-starchy vegetables: leafy greens, broccoli, peppers, green beans, cauliflower</li><li>Beans and lentils</li><li>Whole grains in sensible portions: oats, barley, brown rice, quinoa</li><li>Whole fruit rather than juice</li></ul>
+    </div>
+    <div class="card good"><span class="tag good">Choose often</span>
+      <h3>Protein and healthy fats</h3>
+      <ul><li>Fish, skinless poultry, eggs, tofu, tempeh</li><li>Plain Greek yogurt or cottage cheese</li><li>Nuts, seeds, avocado, olives</li><li>Olive or canola oil in modest amounts</li></ul>
+    </div>
+    <div class="card limit"><span class="tag limit">Limit</span>
+      <h3>Fast-digesting carbohydrates</h3>
+      <ul><li>Soda, sweet tea, sports drinks, sweetened coffee</li><li>Candy, pastries, cookies, sugary cereals</li><li>Large portions of white bread, white rice, fries, chips</li><li>Highly processed snack foods</li></ul>
+    </div>
+  </div>
+  <section>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">Pick a pattern you can keep</h3>
+        <p>Current ADA guidance highlights <strong>Mediterranean-style</strong> and <strong>lower-carbohydrate</strong> eating patterns as having the best evidence for preventing type 2 diabetes. Both share the same core: vegetables, protein, healthy fats, beans, and whole foods — with fewer refined carbs and sugary drinks. Choose whichever version fits your life and culture; the one you can sustain is the one that works.</p></div>
+      <div class="card"><h3 style="margin-top:0">Daily targets worth knowing</h3>
+        <ul>
+          <li><strong>Fiber:</strong> work up to roughly 25–38 g/day (about 14 g per 1,000 calories). Increase gradually and drink water.</li>
+          <li><strong>Added sugar:</strong> keep it low — sugary drinks are the single biggest source for most people.</li>
+          <li><strong>Labels:</strong> check the "Added Sugars" line and the fiber grams; more fiber, fewer added sugars.</li>
+        </ul></div>
+    </div>
+  </section>
+  <div class="card">
+    <h3 style="margin-top:0">Easy swaps</h3>
+    <div class="table-scroll"><table>
+      <tr><th>Instead of…</th><th>Try…</th></tr>
+      <tr><td>Soda or sweet tea</td><td>Water, sparkling water, unsweetened tea or coffee</td></tr>
+      <tr><td>Fruit juice</td><td>Whole fruit</td></tr>
+      <tr><td>White rice (large serving)</td><td>Smaller serving of brown rice, or mix in cauliflower rice</td></tr>
+      <tr><td>Chips or crackers</td><td>A small handful of nuts, or veggies with hummus</td></tr>
+      <tr><td>Sugary cereal</td><td>Oatmeal with berries, nuts, and cinnamon</td></tr>
+      <tr><td>White bread</td><td>100% whole-grain bread, one slice instead of two</td></tr>
+    </table></div>
+  </div>
+  <div class="callout"><strong>Two habits that blunt glucose spikes:</strong> pair every carbohydrate with protein, fiber, or healthy fat — and try eating the vegetables and protein on your plate <em>before</em> the starch. Both make meals more filling and gentler on blood sugar.</div>
+</section>
+
+<!-- ============ PLATE & PORTIONS ============ -->
+<section class="page" id="plate" data-title="Plate &amp; Portions">
+  <div class="page-hero">
+    <span class="eyebrow">Eat</span>
+    <h2>The simple plate method</h2>
+    <p>No counting required — just divide a standard 9-inch plate.</p>
+  </div>
+  <div class="card">
+    <div class="plate">
+      <div class="veg">½ plate<br>non-starchy vegetables</div>
+      <div class="protein">¼ plate<br>lean protein</div>
+      <div class="carb">¼ plate<br>high-fiber carbohydrate</div>
+    </div>
+    <p>Add water or an unsweetened drink. Fruit or plain dairy can fit in a meal depending on your energy needs and glucose response.</p>
+  </div>
+  <section>
+    <div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">No plate? Use your hand</h3>
+      <div class="table-scroll"><table>
+        <tr><th>Your hand</th><th>Roughly equals</th><th>Use it for</th></tr>
+        <tr><td>Palm (no fingers)</td><td>3–4 oz</td><td>A serving of meat, fish, or tofu</td></tr>
+        <tr><td>Fist</td><td>1 cup</td><td>Vegetables — aim for two fists</td></tr>
+        <tr><td>Cupped hand</td><td>½ cup</td><td>Cooked rice, pasta, beans, or oatmeal</td></tr>
+        <tr><td>Thumb</td><td>1 tablespoon</td><td>Peanut butter, oil, dressing, cheese</td></tr>
+      </table></div>
+      <p class="small">Portions creep up quietly — restaurant plates and "family size" packages reset our sense of normal. The hand guide travels with you.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ============ MEAL IDEAS ============ -->
+<section class="page" id="meals" data-title="Meal Ideas">
+  <div class="page-hero">
+    <span class="eyebrow">Eat</span>
+    <h2>Meal and snack ideas</h2>
+    <p>Mix, match, and repeat what you like — repetition is a feature, not a failure.</p>
+  </div>
+  <div class="grid two">
+    <div class="card"><h3 style="margin-top:0">Breakfast</h3><ul>
+      <li>Plain Greek yogurt, berries, walnuts, and cinnamon</li>
+      <li>Eggs with vegetables and one slice of whole-grain toast</li>
+      <li>Oatmeal topped with chia seeds and berries</li>
+      <li>Cottage cheese with tomato, cucumber, and everything seasoning</li>
+    </ul></div>
+    <div class="card"><h3 style="margin-top:0">Lunch</h3><ul>
+      <li>Large salad with chicken or chickpeas, olive-oil dressing, and fruit</li>
+      <li>Turkey or hummus wrap in a whole-grain tortilla with vegetables</li>
+      <li>Lentil soup with a side salad</li>
+      <li>Leftover dinner — cook once, eat twice</li>
+    </ul></div>
+    <div class="card"><h3 style="margin-top:0">Dinner</h3><ul>
+      <li>Salmon, roasted broccoli, and a small serving of quinoa</li>
+      <li>Chicken or tofu stir-fry with vegetables and brown rice</li>
+      <li>Bean chili with avocado and a cabbage slaw</li>
+      <li>Fajita bowl: grilled chicken, peppers and onions, beans, salsa, light on the rice and tortillas</li>
+    </ul></div>
+    <div class="card"><h3 style="margin-top:0">Snacks, if hungry</h3><ul>
+      <li>Apple with peanut butter</li>
+      <li>Carrots with hummus</li>
+      <li>A small handful of nuts</li>
+      <li>Plain yogurt or cottage cheese</li>
+      <li>A hard-boiled egg or two</li>
+    </ul></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Eating out without derailing</h3>
+    <ul>
+      <li>Look at the menu before you go and decide then — not hungry at the table.</li>
+      <li>Order water first; skip the sugary drink and the second basket of chips or bread (or set a limit before it arrives).</li>
+      <li>Choose grilled, baked, or roasted over fried; ask for sauces and dressings on the side.</li>
+      <li>Restaurant portions are usually two meals — box half before you start, or split an entrée.</li>
+      <li>Build the plate method anyway: extra vegetables instead of fries is almost always an option.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GROCERY LIST ============ -->
+<section class="page" id="grocery" data-title="Grocery List">
+  <div class="page-hero">
+    <span class="eyebrow">Eat</span>
+    <h2>Grocery list</h2>
+    <p>Stock these and the good meals build themselves.</p>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><h3 style="margin-top:0">Produce</h3><ul><li>Leafy greens</li><li>Broccoli or cauliflower</li><li>Peppers and onions</li><li>Tomatoes</li><li>Berries, apples, oranges</li></ul></div>
+      <div><h3 style="margin-top:0">Protein</h3><ul><li>Fish or canned tuna/salmon</li><li>Chicken or turkey</li><li>Eggs</li><li>Beans and lentils</li><li>Tofu</li><li>Plain Greek yogurt</li></ul></div>
+      <div><h3 style="margin-top:0">Pantry</h3><ul><li>Oats</li><li>Brown rice or quinoa</li><li>Whole-grain bread or tortillas</li><li>Nuts and seeds</li><li>Olive oil</li><li>Herbs and spices</li></ul></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Smart-shopping tips</h3>
+    <ul>
+      <li><strong>Frozen counts.</strong> Plain frozen vegetables and fruit are as nutritious as fresh, cheaper, and never go bad on you.</li>
+      <li><strong>Canned works too.</strong> Rinse canned beans to cut sodium; choose fruit packed in water or juice, not syrup.</li>
+      <li>Shop mostly the store perimeter — produce, protein, dairy — and make targeted trips into the aisles.</li>
+      <li>Never shop hungry; a list written after a meal looks very different.</li>
+      <li>"Unsweetened" is the keyword for yogurt, nut milks, applesauce, and tea.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ GET MOVING ============ -->
+<section class="page" id="move" data-title="Get Moving">
+  <div class="page-hero">
+    <span class="eyebrow">Move &amp; Live</span>
+    <h2>Movement plan</h2>
+    <p>Muscles that move soak up glucose. Every minute counts — you don't need a gym.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Aerobic activity</h3><p>Work toward 150 minutes weekly. Start with 10-minute walks and add time gradually. Brisk walking, cycling, swimming, dancing, and active yard work all count.</p></div>
+    <div class="card"><h3 style="margin-top:0">Strength</h3><p>Do resistance exercise 2–3 days per week on nonconsecutive days: chair squats, wall push-ups, resistance-band rows, step-ups, or light weights. Muscle is your biggest glucose "sponge."</p></div>
+    <div class="card"><h3 style="margin-top:0">After meals &amp; between sits</h3><p>A 10–15 minute walk after a meal noticeably softens the post-meal glucose rise. Break up sitting about every 30 minutes with a couple minutes of movement.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">A sample week that hits 150 minutes</h3>
+    <div class="table-scroll"><table>
+      <tr><th>Day</th><th>Plan</th></tr>
+      <tr><td>Monday</td><td>20-minute brisk walk after dinner</td></tr>
+      <tr><td>Tuesday</td><td>Strength: 2 rounds of chair squats, wall push-ups, band rows (15 min)</td></tr>
+      <tr><td>Wednesday</td><td>Two 10-minute walks (lunch + evening)</td></tr>
+      <tr><td>Thursday</td><td>Strength session again (15 min)</td></tr>
+      <tr><td>Friday</td><td>25-minute walk, bike ride, or swim</td></tr>
+      <tr><td>Saturday</td><td>30 minutes of anything active — errands on foot, yard work, dancing</td></tr>
+      <tr><td>Sunday</td><td>Rest or an easy stroll; plan next week</td></tr>
+    </table></div>
+    <p class="small">Prefer steps? An informal target of 7,000–10,000 steps most days lands in the same zone. Use whatever your phone or watch already tracks.</p>
+  </div>
+  <div class="callout"><strong>Safety:</strong> Get medical guidance before starting vigorous exercise if you have chest pain, severe shortness of breath, significant joint problems, heart disease, or other activity restrictions.</div>
+</section>
+
+<!-- ============ DAILY RHYTHM ============ -->
+<section class="page" id="rhythm" data-title="Daily Rhythm">
+  <div class="page-hero">
+    <span class="eyebrow">Move &amp; Live</span>
+    <h2>A realistic daily rhythm</h2>
+    <p>Glucose responds to the whole day — meals, movement, sleep, and stress — not just what's on the plate.</p>
+  </div>
+  <div class="card">
+    <div class="table-scroll"><table>
+      <tr><th>Time</th><th>Action</th></tr>
+      <tr><td>Morning</td><td>Protein- and fiber-containing breakfast; take prescribed medicines; briefly plan meals and activity.</td></tr>
+      <tr><td>Midday</td><td>Use the plate method; drink water; take a 10-minute walk when possible.</td></tr>
+      <tr><td>Afternoon</td><td>Choose a planned snack only if physically hungry; avoid sugary drinks.</td></tr>
+      <tr><td>Evening</td><td>Vegetable-forward dinner; short walk; prepare tomorrow's breakfast or lunch.</td></tr>
+      <tr><td>Bedtime</td><td>Aim for a consistent sleep schedule, usually 7–9 hours for adults.</td></tr>
+    </table></div>
+  </div>
+  <section>
+    <div class="grid" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">Sleep</h3><p>Short, irregular, or poor-quality sleep raises diabetes risk on its own. Keep a consistent schedule (even weekends, roughly), reduce late-night screens, and tell a clinician about loud snoring, gasping, or daytime sleepiness — sleep apnea is common and treatable.</p></div>
+      <div class="card"><h3 style="margin-top:0">Stress</h3><p>Stress hormones nudge glucose upward and push us toward convenience foods. Use a repeatable practice: slow breathing, walking, prayer, journaling, stretching, or brief mindfulness. Small and daily beats long and rare.</p></div>
+      <div class="card"><h3 style="margin-top:0">Tobacco, alcohol &amp; water</h3><p>Avoid tobacco — smoking raises diabetes risk, and quitting helps quickly. Alcohol adds calories and affects glucose; ask your clinician what amount, if any, is right for you. Make water the default drink.</p></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ 7-DAY PLAN ============ -->
+<section class="page" id="week" data-title="7-Day Starter Plan">
+  <div class="page-hero">
+    <span class="eyebrow">Your Plan</span>
+    <h2>7-day starter plan</h2>
+    <p>One small win per day. Nothing here requires willpower heroics.</p>
+  </div>
+  <div class="grid two">
+    <div class="card day"><h3 style="margin-top:0">Day 1</h3><p>Replace one sugary drink with water. Walk 10 minutes.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 2</h3><p>Make half your dinner plate non-starchy vegetables. Walk 10–15 minutes.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 3</h3><p>Choose a high-fiber breakfast. Complete one short strength session.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 4</h3><p>Pack lunch instead of buying it. Take two 10-minute walks.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 5</h3><p>Read labels for added sugar and fiber. Walk 20 minutes.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 6</h3><p>Prepare one bean-, fish-, or vegetable-centered meal. Do strength work.</p></div>
+    <div class="card day"><h3 style="margin-top:0">Day 7</h3><p>Review wins, note barriers, and schedule next week's activity.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">After week one: build gradually</h3>
+    <ul>
+      <li><strong>Weeks 2–3:</strong> add 5 minutes to each walk and lock in a second strength day. Make every breakfast a high-fiber one.</li>
+      <li><strong>Week 4:</strong> aim for the full 150 minutes. Try one new recipe, and book the lab work or Diabetes Prevention Program referral you've been meaning to.</li>
+      <li><strong>From there:</strong> the job changes from "adding habits" to "protecting habits." Keep the weekly checklist going.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TRACK PROGRESS ============ -->
+<section class="page" id="progress" data-title="Track Your Progress">
+  <div class="page-hero">
+    <span class="eyebrow">Your Plan</span>
+    <h2>Track your progress</h2>
+    <p>What gets measured, improves. Keep it simple enough to actually do.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">What a 5%–7% goal looks like</h3>
+    <div class="table-scroll"><table>
+      <tr><th>Starting weight</th><th>5% loss</th><th>7% loss</th></tr>
+      <tr><td>160 lb</td><td>8 lb</td><td>11 lb</td></tr>
+      <tr><td>180 lb</td><td>9 lb</td><td>13 lb</td></tr>
+      <tr><td>200 lb</td><td>10 lb</td><td>14 lb</td></tr>
+      <tr><td>220 lb</td><td>11 lb</td><td>15 lb</td></tr>
+      <tr><td>250 lb</td><td>13 lb</td><td>18 lb</td></tr>
+      <tr><td>280 lb</td><td>14 lb</td><td>20 lb</td></tr>
+    </table></div>
+    <p class="small">A safe, sustainable pace is roughly 1–2 lb per week — and slower still counts. Your clinician can confirm whether weight loss is appropriate for you.</p>
+  </div>
+  <section>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">Simple tracking habits</h3>
+        <ul>
+          <li>Weigh once a week, same day and time, and watch the monthly trend — daily bounces are water, not fat.</li>
+          <li>Log activity minutes anywhere: phone, calendar, paper. Watching the weekly total climb is motivating.</li>
+          <li>Bring the log and your questions to appointments — it makes visits far more useful.</li>
+        </ul></div>
+      <div class="card"><h3 style="margin-top:0">Non-scale wins count</h3>
+        <ul>
+          <li>Looser clothes, easier stairs, steadier energy, better sleep</li>
+          <li>Improving blood pressure or cholesterol</li>
+          <li>An A1C drifting down — even within the prediabetes range</li>
+        </ul></div>
+    </div>
+  </section>
+  <div class="callout"><strong>Hit a plateau?</strong> Normal. Recheck portions (they creep), add 10 minutes of movement, and protect sleep. And if weight comes back, the habits still lowered your risk — restart the next meal, not "next Monday."</div>
+</section>
+
+<!-- ============ MEDICAL CARE ============ -->
+<section class="page" id="medical" data-title="Medical Care">
+  <div class="page-hero">
+    <span class="eyebrow">Care &amp; Support</span>
+    <h2>Medical follow-up &amp; medications</h2>
+    <p>Lifestyle is the foundation, but you don't have to do this alone — programs, professionals, and sometimes medication all stack the odds in your favor.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Ask about the National Diabetes Prevention Program</h3>
+    <p>The CDC-recognized National DPP is a year-long lifestyle-change program — about six months of weekly group sessions with a trained coach, then six months of maintenance. It's the program built directly from the trial that cut diabetes risk by 58% (71% for people over 60). Available in person and online, and covered by many insurers and Medicare. A referral from your clinician, or the CDC's "Find a Program" search, gets you started. A <strong>registered dietitian nutritionist</strong> is another high-value referral.</p>
+  </div>
+  <section>
+    <div class="grid two" style="margin-top:14px">
+      <div class="card"><h3 style="margin-top:0">About metformin</h3>
+        <ul>
+          <li>For some higher-risk adults, clinicians may add metformin alongside lifestyle change — it's inexpensive, well studied, and generally safe.</li>
+          <li>It's considered especially for adults <strong>aged 25–59 with BMI ≥35</strong>, fasting glucose ≥110 mg/dL or A1C ≥6.0%, and for those with <strong>prior gestational diabetes</strong>.</li>
+          <li>In the landmark trial it cut risk by about 31% — real, but roughly half the effect of lifestyle change.</li>
+          <li>On long-term metformin, ask about periodic <strong>vitamin B12</strong> checks.</li>
+        </ul></div>
+      <div class="card"><h3 style="margin-top:0">Protect your heart too</h3>
+        <ul>
+          <li>Prediabetes independently raises cardiovascular risk — review blood pressure, cholesterol, weight, sleep, and family history at visits.</li>
+          <li>If a statin is recommended, take it: statins can nudge glucose slightly, but the heart protection generally outweighs that, and your clinician will simply monitor. Don't stop medicines without a conversation.</li>
+          <li>If you have overweight or obesity, ask what weight-management options — programs, medications, or other tools — fit your situation.</li>
+        </ul></div>
+    </div>
+  </section>
+  <div class="card">
+    <h3 style="margin-top:0">Questions worth asking at your next visit</h3>
+    <ul>
+      <li>"What were my exact A1C and glucose values, and when should we recheck?" (At least yearly with prediabetes.)</li>
+      <li>"Am I a candidate for the Diabetes Prevention Program or a dietitian referral?"</li>
+      <li>"Does metformin make sense for me?"</li>
+      <li>"How do my blood pressure and cholesterol look alongside this?"</li>
+      <li>"Should I be screened for sleep apnea?"</li>
+    </ul>
+  </div>
+  <div class="callout warn"><strong>Seek prompt care</strong> for symptoms such as excessive thirst, frequent urination, unexplained weight loss, vomiting, confusion, or marked weakness — especially if glucose is known to be very high.</div>
+</section>
+
+<!-- ============ MINDSET & SUPPORT ============ -->
+<section class="page" id="support" data-title="Mindset &amp; Support">
+  <div class="page-hero">
+    <span class="eyebrow">Care &amp; Support</span>
+    <h2>Mindset, motivation &amp; support</h2>
+    <p>Feeling worried, frustrated, or even a little angry after a prediabetes result is normal. Channel it into a system, not shame.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0">Make goals specific</h3><p>"Exercise more" fails; "walk 15 minutes after dinner Monday–Friday" works. Pick a behavior, a time, and a place. Rate your confidence 1–10 — if it's below 7, shrink the goal until it isn't.</p></div>
+    <div class="card"><h3 style="margin-top:0">Stack and plan</h3><p>Attach new habits to existing ones: "After I pour my morning coffee, I prep lunch." Write if-then plans for obstacles: "If it's raining, then I walk laps inside or do the strength circuit."</p></div>
+    <div class="card"><h3 style="margin-top:0">Slips are data</h3><p>One heavy meal or a skipped week doesn't undo months of progress — quitting does. Note what triggered it, adjust the plan, and restart at the very next meal.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Don't go it alone</h3>
+    <ul>
+      <li>Tell family what you're doing and ask for one concrete assist — a shared vegetable side at dinner, or keeping soda out of the house.</li>
+      <li>Recruit a walking partner or an accountability text buddy; group programs like the National DPP build this in.</li>
+      <li>If low mood, stress, or food struggles feel bigger than habit tweaks, say so to your clinician — support for that is part of prevention too.</li>
+    </ul>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin-top:0">Quick answers to common questions</h3>
+    <ul>
+      <li><strong>Can prediabetes go away?</strong> Many people bring glucose back to the normal range with weight loss and activity — and acting early gives the best odds. Keep the habits even after numbers normalize.</li>
+      <li><strong>Will I definitely get diabetes?</strong> No. Lifestyle change cut risk by more than half in the landmark trial, and benefits persisted a decade later.</li>
+      <li><strong>Is fruit okay?</strong> Whole fruit, yes — it comes packaged with fiber. Juice concentrates the sugar without it; treat juice like a dessert.</li>
+      <li><strong>Do I need a glucose monitor (CGM)?</strong> Not routinely for prediabetes. Some people find short-term use motivating; ask your clinician before buying one.</li>
+      <li><strong>Do I have to go keto?</strong> No. Mediterranean-style and moderately lower-carb patterns both have strong evidence — pick the one you can keep for years.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ WEEKLY CHECKLIST ============ -->
+<section class="page" id="checklist" data-title="Weekly Checklist">
+  <div class="page-hero">
+    <span class="eyebrow">Your Plan</span>
+    <h2>Weekly checklist</h2>
+    <p>Check items off as your week goes. Aim for progress, not perfection.</p>
+  </div>
+  <div class="card checklist">
+    <span class="progress-pill" id="ckCount">0 of 7 this week</span>
+    <label><input type="checkbox" class="ck"> I accumulated about 150 minutes of moderate activity.</label>
+    <label><input type="checkbox" class="ck"> I did strength training at least twice.</label>
+    <label><input type="checkbox" class="ck"> I chose water or unsweetened drinks most of the time.</label>
+    <label><input type="checkbox" class="ck"> I ate vegetables at most lunches and dinners.</label>
+    <label><input type="checkbox" class="ck"> I planned meals or groceries before getting overly hungry.</label>
+    <label><input type="checkbox" class="ck"> I slept on a reasonably consistent schedule.</label>
+    <label><input type="checkbox" class="ck"> I reviewed my progress without judging myself.</label>
+    <div class="btn-row">
+      <button class="btn ghost" id="ckReset">Reset for a new week</button>
+    </div>
+    <p class="small">Checks live only while this page is open — take a screenshot to keep a record, or print this page as your paper tracker.</p>
+  </div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="page" id="sources" data-title="Sources &amp; Note">
+  <div class="page-hero">
+    <span class="eyebrow">Care &amp; Support</span>
+    <h2>Important note &amp; sources</h2>
+  </div>
+  <div class="card">
+    <p style="margin-top:0">This guide is educational and does not replace personalized medical care. Nutrition and activity plans may need adjustment for pregnancy, kidney or liver disease, eating disorders, food allergies, mobility limitations, or medicines that can cause low blood sugar. Always confirm decisions about testing, programs, and medications with your own clinician.</p>
+    <h3>Key sources</h3>
+    <ul>
+      <li>American Diabetes Association, <em>Standards of Care in Diabetes—2026</em> — Section 3 (Prevention or Delay of Diabetes) and Section 2 (Diagnosis).</li>
+      <li>Centers for Disease Control and Prevention — National Diabetes Prevention Program and prediabetes resources.</li>
+      <li>National Institute of Diabetes and Digestive and Kidney Diseases — type 2 diabetes prevention guidance.</li>
+      <li>Diabetes Prevention Program Research Group — original trial and 10-year follow-up outcomes.</li>
+    </ul>
+    <p class="small">Content cross-checked against these sources in July 2026. Guidance evolves — recheck periodically.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Prediabetes Prevention Guide</strong><br>
+  <span class="small" style="color:#d8e4eb">Designed for phones, printing, and sharing with a care team. Updated July 2026.</span>
+</footer>
+
+<script>
+(function(){
+  var drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrim'),
+      menuBtn=document.getElementById('menuBtn'),
+      barSub=document.getElementById('barSub'),
+      pages=document.querySelectorAll('.page'),
+      navItems=document.querySelectorAll('.nav-item');
+
+  function openDrawer(){drawer.classList.add('open');scrim.classList.add('show');menuBtn.setAttribute('aria-expanded','true');}
+  function closeDrawer(){drawer.classList.remove('open');scrim.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');}
+  menuBtn.addEventListener('click',function(){drawer.classList.contains('open')?closeDrawer():openDrawer();});
+  scrim.addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+
+  function show(id){
+    var found=false;
+    pages.forEach(function(p){var on=(p.id===id);p.classList.toggle('active',on);if(on)found=true;});
+    if(!found){id='home';pages.forEach(function(p){p.classList.toggle('active',p.id==='home');});}
+    navItems.forEach(function(b){b.classList.toggle('current',b.dataset.page===id);});
+    var active=document.getElementById(id);
+    barSub.textContent=active?active.dataset.title:'';
+    closeDrawer();
+    window.scrollTo(0,0);
+    try{history.replaceState(null,'','#'+id);}catch(err){}
+  }
+
+  navItems.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.page);});});
+  document.querySelectorAll('.btn[data-page], .btn.ghost[data-page]').forEach(function(b){
+    b.addEventListener('click',function(){show(b.dataset.page);});
+  });
+
+  /* Weekly checklist (in-memory only) */
+  var cks=document.querySelectorAll('.ck'),count=document.getElementById('ckCount');
+  function tally(){
+    var n=0;
+    cks.forEach(function(c){c.closest('label').classList.toggle('done',c.checked);if(c.checked)n++;});
+    count.textContent=n+' of '+cks.length+' this week';
+  }
+  cks.forEach(function(c){c.addEventListener('change',tally);});
+  document.getElementById('ckReset').addEventListener('click',function(){cks.forEach(function(c){c.checked=false;});tally();});
+
+  /* Initial page from hash, else Overview */
+  show((location.hash||'#home').slice(1));
+})();
+</script>
+</body>
+</html>
